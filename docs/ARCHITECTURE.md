@@ -29,7 +29,7 @@
 
 ## Registration
 
-No module registers tools when it is imported. `build_server(toolsets, writes)` creates a `FastMCP` instance and calls `register(mcp, *, writes)` only for the enabled toolsets. Each module keeps its tool functions at module level (easy to test) and lists them in `READ_TOOLS` / `WRITE_TOOLS`; write tools are added only when `writes=True`, each with its `ToolAnnotations`.
+No module registers tools when it is imported. `build_server(toolsets, writes)` creates an `MCPServer` instance and calls `register(mcp, *, writes)` only for the enabled toolsets. Each module keeps its tool functions at module level (easy to test) and lists them in `READ_TOOLS` / `WRITE_TOOLS`; write tools are added only when `writes=True`, each with its `ToolAnnotations`.
 
 `bootstrap_site_measurement` comes with the `admin` toolset. It is built by `make_tool(writes, gsc)`: the same plan logic always, the `apply=True` branch refusing to run unless the server has writes on, and the Search Console step skipped when the `gsc` toolset is off. It reuses the Admin and Search Console tool functions, so it calls exactly the same Google endpoints the individual tools do.
 

@@ -6,7 +6,7 @@ import os
 from typing import Any
 
 import requests
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 from .annotations import READ
 
@@ -129,6 +129,6 @@ def psi_field_data_only(url: str, strategy: str = "mobile") -> dict[str, Any]:
     }
 
 
-def register(mcp: FastMCP, *, writes: bool) -> None:
+def register(mcp: MCPServer, *, writes: bool) -> None:
     for fn in (psi_audit, psi_field_data_only):
         mcp.add_tool(fn, annotations=READ)

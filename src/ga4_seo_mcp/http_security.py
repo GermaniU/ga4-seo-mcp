@@ -5,7 +5,7 @@ from __future__ import annotations
 import hmac
 import sys
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 from mcp.server.transport_security import TransportSecuritySettings
 from starlette.middleware.cors import CORSMiddleware
 from starlette.responses import PlainTextResponse
@@ -57,7 +57,7 @@ class BearerAuthMiddleware:
 
 
 def build_http_app(
-    mcp: FastMCP,
+    mcp: MCPServer,
     transport: str,
     *,
     host: str,
@@ -80,8 +80,11 @@ def build_http_app(
             "address they use (e.g. MCP_ALLOWED_HOSTS=192.168.1.10).",
             file=sys.stderr,
         )
-    mcp.settings.transport_security = transport_security(host, cors_origins, allowed_hosts)
-    app = mcp.sse_app() if transport == "sse" else mcp.streamable_http_app()
+    security = transport_security(host, cors_origins, allowed_hosts)
+    if transport == "sse":
+        app = mcp.sse_app(transport_security=security)
+    else:
+        app = mcp.streamable_http_app(transport_security=security)
     if auth_token:
         app = BearerAuthMiddleware(app, auth_token)
     if cors_origins:

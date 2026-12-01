@@ -23,7 +23,9 @@ async def _list_tools(command: list[str], server_args: list[str]) -> list[str]:
     async with stdio_client(params) as (read, write):
         async with ClientSession(read, write) as session:
             init = await session.initialize()
-            print(f"initialize: {init.serverInfo.name} {init.serverInfo.version}", file=sys.stderr)
+            print(
+                f"initialize: {init.server_info.name} {init.server_info.version}", file=sys.stderr
+            )
             return sorted(t.name for t in (await session.list_tools()).tools)
 
 

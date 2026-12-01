@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Changed
+- Upgrade the MCP SDK from `mcp[cli]==1.30.0` to `mcp[cli]==2.3.0` (supersedes the Dependabot bump, which left `uv.lock` stale and imported the removed `mcp.server.fastmcp`). `FastMCP` is now `MCPServer`, transport security is passed to `sse_app()` / `streamable_http_app()`, and `serverInfo.version` is set through the constructor instead of a private attribute.
+- Tool failures keep reaching the model with their original text (`--enable-writes` hints, PageSpeed/DataForSEO/Google API errors): mcp 2.x would otherwise reduce them to `Error executing tool <name>`.
+- The tool set is unchanged: 24 tools by default, 37 with `--enable-writes`.
+
 ## [0.1.2] — 2026-10-23
 
 ### Security

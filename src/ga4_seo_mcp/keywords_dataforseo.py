@@ -10,7 +10,7 @@ import os
 from typing import Any
 
 import requests
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 from .annotations import READ
 
@@ -137,6 +137,6 @@ def kw_volume(
     return out
 
 
-def register(mcp: FastMCP, *, writes: bool) -> None:
+def register(mcp: MCPServer, *, writes: bool) -> None:
     for fn in (kw_ideas, kw_volume):
         mcp.add_tool(fn, annotations=READ)

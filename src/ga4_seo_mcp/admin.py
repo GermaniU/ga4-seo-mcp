@@ -17,7 +17,7 @@ from google.analytics.admin_v1beta.types import (
     UpdatePropertyRequest,
 )
 from google.protobuf.field_mask_pb2 import FieldMask
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 from .annotations import CREATE, DELETE, READ, UPDATE
 from .auth import credentials
@@ -417,7 +417,7 @@ WRITE_TOOLS = {
 }
 
 
-def register(mcp: FastMCP, *, writes: bool) -> None:
+def register(mcp: MCPServer, *, writes: bool) -> None:
     for fn in READ_TOOLS:
         mcp.add_tool(fn, annotations=READ)
     if writes:

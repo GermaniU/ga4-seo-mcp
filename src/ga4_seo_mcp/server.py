@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import argparse
+import functools
 import importlib
 import os
 import sys
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
 
 from . import __version__, admin, bootstrap, data, pagespeed, prompts, search_console
 from .scopes import TOOLSETS, auth_command, parse_toolsets
@@ -36,11 +38,30 @@ def _optional_module(toolset: str):
         ) from exc
 
 
-def build_server(toolsets, *, writes: bool) -> FastMCP:
-    """A FastMCP server with only the tools of the enabled toolsets (writes only if asked)."""
-    mcp = FastMCP("ga4-seo-mcp", instructions=INSTRUCTIONS)
-    # FastMCP has no version argument and would report the MCP SDK version in serverInfo.
-    mcp._mcp_server.version = __version__
+class _Server(MCPServer):
+    """MCPServer that hands tool failures to the model, as mcp 1.x did.
+
+    mcp 2.x shows the model only "Error executing tool <name>" for any exception that is not a
+    ToolError. Our tools raise PermissionError/ValueError/RuntimeError and Google API errors
+    whose text is the guidance the model needs ("pass --enable-writes", HTTP status, ...).
+    """
+
+    def add_tool(self, fn, *args, **kwargs) -> None:
+        @functools.wraps(fn)
+        def tool(*a, **kw):
+            try:
+                return fn(*a, **kw)
+            except ToolError:
+                raise
+            except Exception as exc:
+                raise ToolError(str(exc)) from exc
+
+        super().add_tool(tool, *args, **kwargs)
+
+
+def build_server(toolsets, *, writes: bool) -> MCPServer:
+    """An MCPServer with only the tools of the enabled toolsets (writes only if asked)."""
+    mcp = _Server("ga4-seo-mcp", instructions=INSTRUCTIONS, version=__version__)
     if "admin" in toolsets:
         admin.register(mcp, writes=writes)
         bootstrap.register(mcp, writes=writes, gsc="gsc" in toolsets)
