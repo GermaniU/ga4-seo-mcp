@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Changed
+- Docs: both READMEs now also present the project as an SEO MCP server (Search Console, Core Web Vitals via PageSpeed Insights and keyword research next to GA4), add a "What you can ask (SEO & analytics)" section that maps real questions to existing tools, extend the tags, and show the Glama score badge. The Spanish README gains a tags line to match.
+- `server.json` description now mentions SEO and keyword research (still within the registry's 100-character limit). No version or package changes. No code changes.
+
 ## [0.1.2] — 2026-10-23
 
 ### Security
