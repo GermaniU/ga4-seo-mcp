@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.GermaniU/ga4-seo-mcp",
   "title": "GA4 SEO MCP",
-  "description": "Set up and audit site measurement: GA4, Search Console and PageSpeed. Read-only unless enabled.",
+  "description": "SEO and site measurement: GA4, Search Console, PageSpeed, keywords. Read-only unless enabled.",
   "repository": {
     "url": "https://github.com/GermaniU/ga4-seo-mcp",
     "source": "github"

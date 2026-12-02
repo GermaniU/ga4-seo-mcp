@@ -2,10 +2,10 @@
 
 [English](https://github.com/GermaniU/ga4-seo-mcp/blob/main/README.md) · **Español**
 
-# ga4-seo-mcp — la medición de un sitio, de punta a punta, para agentes de IA
+# ga4-seo-mcp — SEO y medición de un sitio, de punta a punta, para agentes de IA
 
-> **Deja la medición de un sitio lista de punta a punta: GA4 + Search Console + PageSpeed, con escritura opcional y protegida.**
-> Servidor open source de [Model Context Protocol](https://modelcontextprotocol.io) para Google Analytics 4 y Search Console. La mayoría de los servidores MCP para Google *leen* tus datos; este además **los configura**: propiedad, data stream, key events, custom dimensions, verificación DNS en Search Console, sitemap y una línea base de PageSpeed. Es de solo lectura hasta que tú digas lo contrario.
+> **SEO y medición para agentes de IA: GA4 + Search Console + PageSpeed (Core Web Vitals) + keyword research, con escritura opcional y protegida.**
+> Servidor open source de [Model Context Protocol](https://modelcontextprotocol.io) para SEO y Google Analytics 4: tu agente puede consultar Search Console (consultas, páginas, sitemaps), auditar Core Web Vitals con PageSpeed Insights y hacer keyword research (DataForSEO, Google Ads Keyword Planner), junto a tus reportes de GA4. La mayoría de los servidores MCP para Google *leen* tus datos; este además **los configura**: propiedad, data stream, key events, custom dimensions, verificación DNS en Search Console, sitemap y una línea base de PageSpeed. Es de solo lectura hasta que tú digas lo contrario.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/GermaniU/ga4-seo-mcp/blob/main/LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-stdio_%7C_Streamable_HTTP-green)](https://modelcontextprotocol.io)
@@ -14,12 +14,33 @@
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/GermaniU/ga4-seo-mcp/blob/main/CONTRIBUTING.md)
 
 [![GA4 SEO MCP server](https://mcprush.com/badge/ga4-seo-mcp/card.svg)](https://mcprush.com/to/ga4-seo-mcp?ref=badge)
+[![ga4-seo-mcp MCP server](https://glama.ai/mcp/servers/GermaniU/ga4-seo-mcp/badges/score.svg)](https://glama.ai/mcp/servers/GermaniU/ga4-seo-mcp)
+
+**Etiquetas:** `mcp-server` · `ga4` · `google-analytics` · `search-console` · `seo` · `pagespeed` · `core-web-vitals` · `keyword-research` · `technical-seo` · `seo-audit` · `sitemaps` · `claude-code` · `cursor`
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/GermaniU/ga4-seo-mcp/main/docs/assets/demo.gif" alt="Un agente audita un sitio público con PageSpeed y planea la configuración de GA4 + Search Console de un sitio nuevo" width="780">
 </p>
 
 <p align="center"><sub>Ejecución real: <code>psi_audit</code> sobre un sitio público y <code>bootstrap_site_measurement(apply=False)</code> planeando un sitio nuevo. El script del demo oculta el ID de la cuenta.</sub></p>
+
+---
+
+## 🔎 Qué le puedes preguntar (SEO y analítica)
+
+Preguntas que un agente puede responder con este servidor, y la herramienta que hace el trabajo:
+
+| Pregúntale a tu agente | Herramienta |
+|---|---|
+| "¿Qué consultas tienen muchas impresiones pero se posicionan justo fuera de la primera página (alrededor de las posiciones 8–20)?" | `sc_top_queries` — clics, impresiones, CTR y posición promedio por consulta; el agente filtra el rango |
+| "¿Qué páginas traen más clics orgánicos?" | `sc_page_performance` |
+| "¿Qué consultas traen tráfico a esta página y qué debería reforzar en su contenido?" | `sc_query_breakdown_by_page` |
+| "¿La home pasa Core Web Vitals en móvil?" | `psi_audit` — Core Web Vitals de laboratorio más datos de usuarios reales (CrUX) cuando existen; `psi_field_data_only` para solo los datos de campo |
+| "¿Mi sitemap está enviado y tiene errores?" | `sc_list_sitemaps` |
+| "¿Qué ideas de keywords y volúmenes mensuales hay alrededor de estos temas?" | `kw_ideas` / `kw_volume` (DataForSEO) o `kw_ideas_gads` / `kw_volume_gads` (Google Ads Keyword Planner) — toolsets opcionales, apagados por defecto |
+| "Haz una auditoría completa de SEO y rendimiento de este sitio." | el prompt `seo_360_audit`: Search Console + GA4 + PageSpeed en una sola pasada |
+
+Todas son de solo lectura. Consulta la [lista completa de herramientas](https://github.com/GermaniU/ga4-seo-mcp/blob/main/docs/TOOLS.md).
 
 ---
 
