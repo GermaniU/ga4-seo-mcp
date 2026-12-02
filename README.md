@@ -2,10 +2,10 @@
 
 **English** · [Español](https://github.com/GermaniU/ga4-seo-mcp/blob/main/README.es.md)
 
-# ga4-seo-mcp — site measurement for AI agents, end to end
+# ga4-seo-mcp — SEO and site measurement for AI agents, end to end
 
-> **Get a site's measurement ready end to end: GA4 + Search Console + PageSpeed, with optional, guarded writes.**
-> An open source [Model Context Protocol](https://modelcontextprotocol.io) server for Google Analytics 4 & Search Console. Most MCP servers for Google *read* your data; this one can also **set it up**: property, web stream, key events, custom dimensions, Search Console DNS verification, sitemap and a PageSpeed baseline — read-only until you say otherwise.
+> **SEO and measurement for AI agents: GA4 + Search Console + PageSpeed (Core Web Vitals) + keyword research, with optional, guarded writes.**
+> An open source [Model Context Protocol](https://modelcontextprotocol.io) server for SEO and Google Analytics 4: your agent can query Search Console (queries, pages, sitemaps), audit Core Web Vitals with PageSpeed Insights and run keyword research (DataForSEO, Google Ads Keyword Planner), next to your GA4 reports. Most MCP servers for Google *read* your data; this one can also **set it up**: property, web stream, key events, custom dimensions, Search Console DNS verification, sitemap and a PageSpeed baseline — read-only until you say otherwise.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/GermaniU/ga4-seo-mcp/blob/main/LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-stdio_%7C_Streamable_HTTP-green)](https://modelcontextprotocol.io)
@@ -14,14 +14,33 @@
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/GermaniU/ga4-seo-mcp/blob/main/CONTRIBUTING.md)
 
 [![GA4 SEO MCP server](https://mcprush.com/badge/ga4-seo-mcp/card.svg)](https://mcprush.com/to/ga4-seo-mcp?ref=badge)
+[![ga4-seo-mcp MCP server](https://glama.ai/mcp/servers/GermaniU/ga4-seo-mcp/badges/score.svg)](https://glama.ai/mcp/servers/GermaniU/ga4-seo-mcp)
 
-**Tags:** `mcp-server` · `ga4` · `google-analytics` · `search-console` · `seo` · `pagespeed` · `core-web-vitals` · `keyword-research` · `claude-code` · `cursor`
+**Tags:** `mcp-server` · `ga4` · `google-analytics` · `search-console` · `seo` · `pagespeed` · `core-web-vitals` · `keyword-research` · `technical-seo` · `seo-audit` · `sitemaps` · `claude-code` · `cursor`
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/GermaniU/ga4-seo-mcp/main/docs/assets/demo.gif" alt="An agent audits a public site with PageSpeed and plans the GA4 + Search Console setup of a new site" width="780">
 </p>
 
 <p align="center"><sub>Real run: <code>psi_audit</code> on a public site and <code>bootstrap_site_measurement(apply=False)</code> planning a new site. The demo script redacts the account ID.</sub></p>
+
+---
+
+## 🔎 What you can ask (SEO & analytics)
+
+Questions an agent can answer with this server, and the tool that does the work:
+
+| Ask your agent | Tool |
+|---|---|
+| "Which queries get many impressions but rank just off page one (around positions 8–20)?" | `sc_top_queries` — clicks, impressions, CTR and average position per query; the agent filters the range |
+| "Which pages bring the most organic clicks?" | `sc_page_performance` |
+| "Which queries bring traffic to this page, and what should I strengthen in its content?" | `sc_query_breakdown_by_page` |
+| "Does the home page pass Core Web Vitals on mobile?" | `psi_audit` — lab Core Web Vitals plus real-user (CrUX) data when available; `psi_field_data_only` for the field data alone |
+| "Is my sitemap submitted, and does it have errors?" | `sc_list_sitemaps` |
+| "What keyword ideas and monthly volumes are there around these topics?" | `kw_ideas` / `kw_volume` (DataForSEO) or `kw_ideas_gads` / `kw_volume_gads` (Google Ads Keyword Planner) — optional toolsets, off by default |
+| "Run a full SEO and performance audit of this site." | the `seo_360_audit` prompt: Search Console + GA4 + PageSpeed in one pass |
+
+All of these are read-only. See the [full tool list](https://github.com/GermaniU/ga4-seo-mcp/blob/main/docs/TOOLS.md).
 
 ---
 
