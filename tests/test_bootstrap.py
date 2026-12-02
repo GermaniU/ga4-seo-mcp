@@ -9,7 +9,7 @@ from google.analytics.admin_v1beta.types import (
     KeyEvent,
     Property,
 )
-from mcp.server.fastmcp.exceptions import ToolError
+from mcp.server.mcpserver.exceptions import ToolError
 
 from ga4_seo_mcp import admin, bootstrap, search_console
 from ga4_seo_mcp.server import build_server

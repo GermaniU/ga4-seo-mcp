@@ -19,7 +19,7 @@ from typing import Any
 
 from google.ads.googleads.client import GoogleAdsClient
 from google.ads.googleads.errors import GoogleAdsException
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 from .annotations import READ
 
@@ -171,6 +171,6 @@ def kw_volume_gads(
     ]
 
 
-def register(mcp: FastMCP, *, writes: bool) -> None:
+def register(mcp: MCPServer, *, writes: bool) -> None:
     for fn in (kw_ideas_gads, kw_volume_gads):
         mcp.add_tool(fn, annotations=READ)

@@ -21,9 +21,9 @@ def _kind(tool) -> str:
     if tool.name == "bootstrap_site_measurement":
         return "read (plan); write with `apply=True`"
     a = tool.annotations
-    if a.readOnlyHint:
+    if a.read_only_hint:
         return "read"
-    if a.destructiveHint:
+    if a.destructive_hint:
         return "write, destructive"
     return "write"
 

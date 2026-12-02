@@ -70,6 +70,14 @@ def test_initialize_ok_without_token():
     assert _post(_client()).status_code == 200
 
 
+def test_initialize_reports_the_package_version():
+    from ga4_seo_mcp import __version__
+
+    body = _post(_client()).text
+    assert '"name":"ga4-seo-mcp"' in body.replace(" ", "")
+    assert f'"version":"{__version__}"' in body.replace(" ", "")
+
+
 def test_allowed_hosts_env_lets_lan_clients_in(monkeypatch):
     # El caso real: bindear 0.0.0.0 y que el cliente conecte por la IP de la LAN.
     client = _client(host="0.0.0.0", allowed_hosts=["192.0.2.10"])

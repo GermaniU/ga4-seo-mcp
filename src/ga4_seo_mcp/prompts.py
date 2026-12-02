@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 
 def audit_ga4_setup(property_id: str) -> str:
@@ -96,6 +96,6 @@ user's explicit confirmation.
 PROMPTS = (audit_ga4_setup, seo_360_audit, portfolio_performance_digest, launch_site_measurement)
 
 
-def register(mcp: FastMCP) -> None:
+def register(mcp: MCPServer) -> None:
     for fn in PROMPTS:
         mcp.prompt()(fn)

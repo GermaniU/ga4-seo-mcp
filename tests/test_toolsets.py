@@ -117,4 +117,4 @@ async def test_server_reports_its_own_version():
     from ga4_seo_mcp import __version__
 
     mcp = build_server(("psi",), writes=False)
-    assert mcp._mcp_server.version == __version__
+    assert mcp.version == __version__

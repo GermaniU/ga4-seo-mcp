@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any, Literal
 from urllib.parse import urlparse
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 from pydantic import BaseModel, Field
 
 from . import admin, search_console
@@ -288,5 +288,5 @@ def make_tool(*, writes: bool, gsc: bool):
     return bootstrap_site_measurement
 
 
-def register(mcp: FastMCP, *, writes: bool, gsc: bool) -> None:
+def register(mcp: MCPServer, *, writes: bool, gsc: bool) -> None:
     mcp.add_tool(make_tool(writes=writes, gsc=gsc), annotations=ENSURE if writes else READ)

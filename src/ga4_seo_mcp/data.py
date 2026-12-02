@@ -13,7 +13,7 @@ from google.analytics.data_v1beta.types import (
     RunRealtimeReportRequest,
     RunReportRequest,
 )
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 from .annotations import READ
 from .auth import credentials
@@ -271,6 +271,6 @@ TOOLS = (
 )
 
 
-def register(mcp: FastMCP, *, writes: bool) -> None:
+def register(mcp: MCPServer, *, writes: bool) -> None:
     for fn in TOOLS:
         mcp.add_tool(fn, annotations=READ)

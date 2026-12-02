@@ -6,7 +6,7 @@ from typing import Any
 
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 from .annotations import ENSURE, READ
 from .auth import credentials
@@ -246,7 +246,7 @@ READ_TOOLS = (
 WRITE_TOOLS = (sc_submit_sitemap, sc_add_site_and_get_verify_token, sc_verify_site_dns)
 
 
-def register(mcp: FastMCP, *, writes: bool) -> None:
+def register(mcp: MCPServer, *, writes: bool) -> None:
     for fn in READ_TOOLS:
         mcp.add_tool(fn, annotations=READ)
     if writes:

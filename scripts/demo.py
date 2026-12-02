@@ -51,9 +51,9 @@ def call_line(name: str, args: str) -> None:
 
 
 def payload(result):
-    if result.isError:
+    if result.is_error:
         raise SystemExit(f"tool error: {result.content[0].text}")
-    data = result.structuredContent
+    data = result.structured_content
     if data is not None:
         return data.get("result", data)
     return json.loads(result.content[0].text)
@@ -74,7 +74,7 @@ async def main() -> None:
                 init = await session.initialize()
                 tools = (await session.list_tools()).tools
                 say(
-                    f"{BOLD}{init.serverInfo.name} {init.serverInfo.version}{RESET}  "
+                    f"{BOLD}{init.server_info.name} {init.server_info.version}{RESET}  "
                     f"{DIM}{len(tools)} tools, read-only (no --enable-writes){RESET}",
                     1.0,
                 )
