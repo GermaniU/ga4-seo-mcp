@@ -6,12 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.1.3] — 2026-12-01
+
 ### Changed
 - Docs: both READMEs now also present the project as an SEO MCP server (Search Console, Core Web Vitals via PageSpeed Insights and keyword research next to GA4), add a "What you can ask (SEO & analytics)" section that maps real questions to existing tools, extend the tags, and show the Glama score badge. The Spanish README gains a tags line to match.
 - `server.json` description now mentions SEO and keyword research (still within the registry's 100-character limit). No version or package changes. No code changes.
 - Upgrade the MCP SDK from `mcp[cli]==1.30.0` to `mcp[cli]==2.3.0` (supersedes the Dependabot bump, which left `uv.lock` stale and imported the removed `mcp.server.fastmcp`). `FastMCP` is now `MCPServer`, transport security is passed to `sse_app()` / `streamable_http_app()`, and `serverInfo.version` is set through the constructor instead of a private attribute.
 - Tool failures keep reaching the model with their original text (`--enable-writes` hints, PageSpeed/DataForSEO/Google API errors): mcp 2.x would otherwise reduce them to `Error executing tool <name>`.
 - The tool set is unchanged: 24 tools by default, 37 with `--enable-writes`.
+- Dependabot now tracks Python dependencies with the `uv` ecosystem, so its PRs update `uv.lock` too.
 
 ## [0.1.2] — 2026-10-23
 
@@ -65,7 +68,8 @@ First public version, derived from an internal prototype with a clean history.
 - PageSpeed requests encode the audited URL properly (URLs with query strings used to break).
 - The HTTP default port is `8000`.
 
-[Unreleased]: https://github.com/GermaniU/ga4-seo-mcp/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/GermaniU/ga4-seo-mcp/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/GermaniU/ga4-seo-mcp/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/GermaniU/ga4-seo-mcp/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/GermaniU/ga4-seo-mcp/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/GermaniU/ga4-seo-mcp/releases/tag/v0.1.0
