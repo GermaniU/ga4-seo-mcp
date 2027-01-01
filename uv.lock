@@ -438,7 +438,7 @@ provides-extras = ["ads", "dev"]
 
 [[package]]
 name = "google-ads"
-version = "34.0.0"
+version = "35.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "google-api-core" },
@@ -450,9 +450,9 @@ dependencies = [
     { name = "protobuf" },
     { name = "pyyaml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/3b/08/4f6f1aa7cf2cbed8e201cd311a1ffdd49cd1d1103fd957d9ed33fa02a171/google_ads-34.0.0.tar.gz", hash = "sha256:6a46e752702fb64dfc710b84c59b40bfaeb6b8f76d64e1c8b6d1e58be6df3615", size = 10065013, upload-time = "2026-10-15T14:47:08.409Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/fa/57/5dac9bc1492d171f89bafe03f4b01b2f792ed4d69a38c63ed06ac554045e/google_ads-35.2.0.tar.gz", hash = "sha256:60af31624b826989c1d30b67c412551728f106c4aa784e3fb53902ef58787c43", size = 10132221, upload-time = "2026-12-09T20:58:35.986Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/30/a8/36a02a3b495143f76755fbdd588b5ae6e9c375f27c2268d2153d316e06b6/google_ads-34.0.0-py3-none-any.whl", hash = "sha256:5192914c5f54b48a8a17b429283392ca71f953055fcf96809c7d53ee8b1dfc31", size = 19440103, upload-time = "2026-10-15T14:47:05.276Z" },
+    { url = "https://files.pythonhosted.org/packages/f9/7c/576a312a308713c880621b7c1596c9c6f8d387565152407e1272fd641c3f/google_ads-35.2.0-py3-none-any.whl", hash = "sha256:c089104f95d806ef26860bff38be73e0da386f52afda2fd1f97e04e2c5187e28", size = 19536338, upload-time = "2026-12-09T20:58:33.108Z" },
 ]
 
 [[package]]
